@@ -36,38 +36,9 @@ const cash=n=>Number.isFinite(Number(n))?"KSh "+Number(n).toLocaleString("en-KE"
 function notice(id,msg,type="error"){let e=document.getElementById(id);if(e){e.textContent=msg;e.className="notice "+type;}}
 function account(){document.getElementById("loginBtn").hidden=!!user;document.getElementById("signupBtn").hidden=!!user;document.getElementById("logoutBtn").hidden=!user;let g=document.getElementById("greeting");g.hidden=!user;g.textContent=user?"Hello, "+(user.displayName||user.email.split("@")[0]):"";}
 try{const fb=initializeApp(firebaseConfig);auth=getAuth(fb);db=getFirestore(fb);ready=true;onAuthStateChanged(auth,async u=>{user=u;account();if(u)await loadItems();});await loadItems();}catch(e){console.error("Firebase setup:",e);}
-async function apiRequest(path,options={}){
-  if(!user) throw Error("Please log in first.");
-
-  const token=await user.getIdToken();
-
-  const response=await fetch(API_BASE+path,{
-    ...options,
-    headers:{
-      "Authorization":"Bearer "+token,
-      "Content-Type":"application/json",
-      ...(options.headers||{})
-    },
-    cache:"no-store"
-  });
-
-  const data=await response.json().catch(()=>({}));
-
-  if(!response.ok){
-    throw Error(data.error||data.message||"Profile service error: "+response.status);
-  }
-
-  return data;
-}
-
-async function readMyProfile(){
-  const result=await apiRequest("/api/profile");
-
-  if(Array.isArray(result)) return result[0]||{};
-
-  return result.profile||result.data||result||{};
-  }
-  async function loadItems(){if(!ready)return;try{let s=await getDocs(query(collection(db,"listings"),orderBy("createdAt","desc"),limit(60)));items=s.docs.map(d=>({id:d.id,...d.data()}));}catch(e){console.error("Listings:",e);}}
+async function apiRequest(path,options={})window.openEbook=async id=>{let tab=window.open("about:blank","_blank");try{const data=await apiRequest("/api/ebooks/access?id="+encodeURIComponent(id));if(!data.url)throw Error("No secure book link was returned.");if(tab)tab.location.href=data.url;else window.location.href=data.url;}catch(e){if(tab)tab.close();alert(e.message||"Could not open ebook.");}};{if(!user) throw Error("Please log in first.");const token=await user.getIdToken();const response=await fetch(API_BASE+path,{...options,headers:{"Authorization":"Bearer "+token,"Content-Type":"application/json",...(options.headers||{})},cache:"no-store"});const data=await response.json().catch(()=>({}));if(!response.ok){throw Error(data.error||data.message||"Profile service error: "+response.status);}return data;}
+async function readMyProfile(){const result=await apiRequest("/api/profile");if(Array.isArray(result)) return result[0]||{};return result.profile||result.data||result||{};}
+async function loadItems(){if(!ready)return;try{let s=await getDocs(query(collection(db,"listings"),orderBy("createdAt","desc"),limit(60)));items=s.docs.map(d=>({id:d.id,...d.data()}));}catch(e){console.error("Listings:",e);}}
 window.toggleSide=open=>{document.getElementById("sidebar").classList.toggle("open",open);document.getElementById("sideback").classList.toggle("open",open);};
 window.nav=p=>{toggleSide(false);showPage(p);};window.closeModal=id=>document.getElementById(id).classList.remove("show");
 window.showPage=async p=>{if(p==="home")home();else if(p==="ebooks"||p==="services"){await loadItems();market(p);}else if(p==="sell")sell();else if(p==="dashboard")await dashboard();else if(p==="library")library();else if(p==="wallet")wallet();else if(p==="profile")profile();location.hash=p==="home"?"":p;window.scrollTo(0,0);};
