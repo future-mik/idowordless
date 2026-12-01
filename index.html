@@ -67,7 +67,7 @@ async function dashboard(){
 
   await loadItems();
 
-  let mine=items.filter(x=>x.sellerId===user.uid);
+  let mine=items.filter(x=>x.sellerId===user.uid);let libraryCount=0;try{const libraryData=await apiRequest("/api/ebooks/library");libraryCount=(libraryData.purchases||[]).length;}catch(err){console.warn("Reader library count:",err);}
   let profileData={};
   let profileError="";
 
@@ -98,7 +98,7 @@ async function dashboard(){
 
         <div class="stat">
           <span>Reader library</span>
-          <strong>0</strong>
+<strong>${libraryCount}</strong>
         </div>
 
         <div class="stat">
@@ -227,8 +227,8 @@ async function dashboard(){
 
   if(profileForm){
     profileForm.onsubmit=saveMyProfile;
-  }
-  }async function saveMyProfile(e){
+  }}
+  async function saveMyProfile(e){
   e.preventDefault();
 
   if(!user) return;
