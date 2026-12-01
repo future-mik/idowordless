@@ -258,4 +258,4 @@ window.logout=async()=>{if(auth){await signOut(auth);user=null;account();showPag
 document.addEventListener("keydown",e=>{if(e.key==="Escape"){toggleSide(false);closeModal("authModal");closeModal("detailModal");}});
 document.querySelectorAll(".backdrop").forEach(el=>el.addEventListener("click",e=>{if(e.target===el)el.classList.remove("show");}));
 account();home();
-</script></body></html>
+</script><script>if("serviceWorker" in navigator){window.addEventListener("load",()=>navigator.serviceWorker.register("./service-worker.js").catch(err=>console.warn("Service worker registration failed:",err)));}</script></body></html>
