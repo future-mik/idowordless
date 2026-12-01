@@ -1,0 +1,19 @@
+{
+  "name": "idowordless — A Marketplace for Words",
+  "short_name": "idowordless",
+  "description": "Discover ebooks, read independently published work, and connect with writers.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#17152b",
+  "theme_color": "#17152b",
+  "icons": [
+    {
+      "src": "./app-icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}
