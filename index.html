@@ -55,9 +55,76 @@ header{background:rgba(255,255,255,.94);backdrop-filter:blur(14px);box-shadow:0 
 footer{margin-top:55px}
 @media(max-width:760px){.container{padding:25px 15px}.grid{gap:14px}.cover{height:205px;min-height:205px;max-height:205px;flex-basis:205px}.content{padding:14px}.content h3{font-size:15px}.bottom{gap:7px}.bottom .btn{font-size:11px;padding:8px 9px}}
 @media(max-width:440px){.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}.cover{height:175px;min-height:175px;max-height:175px;flex-basis:175px;padding:6px}.content{padding:11px}.content h3{font-size:14px}.content p{font-size:12px;line-height:1.5}.bottom{gap:6px}.price{width:100%;margin-bottom:3px}.bottom .btn{flex:1;font-size:10px;padding:8px 5px}.nav{min-height:60px}}
+
+/* ACCOUNT DRAWER UPGRADE */
+.sidebar{width:min(390px,92vw);padding:24px;overflow-y:auto;background:var(--surface);color:var(--d)}
+.sidehead{padding-bottom:20px}
+.account-panel{display:flex;align-items:center;gap:13px;padding:18px 12px;margin:18px 0;background:var(--lp);border-radius:16px;min-width:0}
+.account-avatar{width:48px;height:48px;flex:0 0 48px;border-radius:50%;display:grid;place-items:center;background:var(--surface);font-size:23px}
+.account-details{display:flex;flex-direction:column;gap:5px;min-width:0}
+.account-details strong{font-size:14px;overflow-wrap:anywhere}
+.account-details span{font-size:11px;color:var(--m);overflow-wrap:anywhere}
+.side-section-label{font-size:10px;font-weight:800;letter-spacing:1.5px;color:var(--m);margin:23px 0 9px}
+.sideitems{display:grid;gap:6px;margin:0}
+.sideitems button{display:flex;align-items:center;gap:13px;width:100%;padding:13px;border:0;border-radius:11px;background:transparent;color:var(--d);font-size:17px;text-align:left}
+.sideitems button span{font-size:13px;font-weight:600}
+.theme-panel{padding:15px;border:1px solid var(--b);border-radius:14px;background:var(--surface)}
+.theme-panel p{font-size:12px;color:var(--m);margin:0 0 12px}
+.theme-options{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.theme-options button{padding:10px 7px;border:1px solid var(--b);border-radius:9px;background:var(--surface);color:var(--d);font-size:12px;font-weight:700}
+.theme-options button.active{background:var(--lp);border-color:var(--p);color:var(--p)}
+.side-bottom{margin-top:25px;padding-top:18px;border-top:1px solid var(--b)}
+.side-auth{width:100%;padding:12px;margin-bottom:8px;border:1px solid var(--p);border-radius:10px;background:var(--p);color:white;font-weight:700}
+.logout-side{background:transparent;color:var(--p)}
+.side-bottom p{font-size:11px;color:var(--m);text-align:center;margin-top:15px}
+@media(max-width:440px){.sidebar{width:min(390px,94vw);padding:19px}}
 </style><script src="https://cdn.jsdelivr.net/npm/epubjs@0.3.93/dist/epub.min.js"></script></head>
 <header><div class="nav"><div class="brand"><button class="menu" onclick="toggleSide(true)">🐈📖 Menu</button><a class="logo" href="#" onclick="showPage('home');return false">ido<span>wordless</span></a></div><div class="spacer"></div><div class="actions"><span class="greeting" id="greeting" hidden></span><button class="btn outline small" id="loginBtn" onclick="openAuth('login')">Log in</button><button class="btn small" id="signupBtn" onclick="openAuth('signup')">Join free</button><button class="btn dark small" id="logoutBtn" onclick="logout()" hidden>Log out</button></div></div></header>
-<div class="sidebarback" id="sideback" onclick="toggleSide(false)"></div><aside class="sidebar" id="sidebar"><div class="sidehead"><span class="logo">ido<span>wordless</span></span><button class="close" onclick="toggleSide(false)">×</button></div><nav class="sideitems"><button onclick="nav('home')">⌂　Home</button><button onclick="nav('ebooks')">📚　E-books</button><button onclick="nav('services')">✍️　Writing services</button><button onclick="nav('sell')">＋　Start selling</button><button onclick="nav('dashboard')">▦　Dashboard</button><button onclick="nav('library')">📖　My Library</button><button onclick="nav('wallet')">◈　Wallet</button></nav><div class="sidenote">A marketplace built around the power of words. Read, create and earn with idowordless.</div></aside>
+
+<div class="sidebarback" id="sideback" onclick="toggleSide(false)"></div>
+<aside class="sidebar" id="sidebar">
+<div class="sidehead">
+<a class="logo" href="#" onclick="showPage('home');toggleSide(false);return false">ido<span>wordless</span></a>
+<button class="close" onclick="toggleSide(false)" aria-label="Close menu">×</button>
+</div>
+<div class="account-panel">
+<div class="account-avatar" id="sideAvatar">👤</div>
+<div class="account-details">
+<strong id="sideName">Welcome to idowordless</strong>
+<span id="sideEmail">Sign in to access your account</span>
+</div>
+</div>
+<div class="side-section-label">DISCOVER</div>
+<nav class="sideitems">
+<button onclick="nav('home')">⌂ <span>Home</span></button>
+<button onclick="nav('ebooks')">📚 <span>Explore E-books</span></button>
+<button onclick="nav('services')">✍️ <span>Writing Services</span></button>
+</nav>
+<div class="side-section-label">YOUR WORKSPACE</div>
+<nav class="sideitems">
+<button onclick="nav('dashboard')">▦ <span>Dashboard</span></button>
+<button onclick="nav('sell')">＋ <span>Publish Your Work</span></button>
+<button onclick="nav('library')">📖 <span>My Library</span></button>
+<button onclick="nav('wallet')">◈ <span>Wallet & Earnings</span></button>
+<button onclick="nav('profile')">⚙️ <span>My Profile</span></button>
+</nav>
+<div class="side-section-label">APPEARANCE</div>
+<div class="theme-panel">
+<p>Choose your reading environment</p>
+<div class="theme-options">
+<button onclick="setSiteTheme('system')" id="themeSystem">System</button>
+<button onclick="setSiteTheme('light')" id="themeLight">☀ Light</button>
+<button onclick="setSiteTheme('dark')" id="themeDark">☾ Dark</button>
+<button onclick="setSiteTheme('comfort')" id="themeComfort">◉ Comfort</button>
+</div>
+</div>
+<div class="side-bottom">
+<button class="side-auth" id="sideLogin" onclick="toggleSide(false);openAuth('login')">Log in</button>
+<button class="side-auth" id="sideSignup" onclick="toggleSide(false);openAuth('signup')">Create an account</button>
+<button class="side-auth logout-side" id="sideLogout" onclick="logout()" hidden>Sign out</button>
+<p>Read. Create. Earn. <strong>idowordless.</strong></p>
+</div>
+</aside>
 <main id="app"></main>
 <footer><div class="foot"><div><div class="logo">ido<span>wordless</span></div><p>A marketplace built around the power of words.</p></div><div><b>Explore</b><p><a href="#" onclick="showPage('ebooks');return false">E-books</a></p><p><a href="#" onclick="showPage('services');return false">Writing services</a></p></div><div><b>Account</b><p><a href="#" onclick="openAuth('login');return false">Log in</a></p><p><a href="#" onclick="openAuth('signup');return false">Create account</a></p></div></div></footer>
 <div class="backdrop" id="authModal"><div class="modal"><button class="close" onclick="closeModal('authModal')">×</button><h2 id="authTitle">Welcome back</h2><p class="sub" id="authSub">Log in to your account.</p><div id="authNotice" class="notice"></div><form id="authForm"><div class="field" id="nameField" hidden><label>Your name</label><input id="authName" autocomplete="name"></div><div class="field"><label>Email address</label><input id="authEmail" type="email" required autocomplete="email"></div><div class="field"><label>Password</label><input id="authPassword" type="password" required minlength="6"></div><button class="btn" id="authSubmit" style="width:100%">Log in</button></form><p><span id="switchText">Don't have an account?</span> <button class="switch" id="switchBtn" onclick="switchAuth()">Create one</button></p></div></div>
