@@ -330,22 +330,14 @@ async function dashboard(){
           ＋ Add listing
         </button>
       </div>
-
-      <div class="grid" id="mine"></div>
+<div class="grid" id="mine"></div>
 <div class="warning">
   Wallets, deposits, withdrawals and payouts are not active yet.
   Planned fees: 10% on deposits and 10% on withdrawals.
   Ebook sales have no platform sales commission.
   No real money is being processed.
 </div>
-        The planned fees are 10% on deposits and 10% on withdrawals.
-        Ebook sales have no platform sales commission.
-      </div>
-
-    </div>
-  `;
-
-  cards(mine,"mine");
+cards(mine,"mine");
 
   const profileForm=document.getElementById("profileForm");
 if(profileForm){profileForm.onsubmit=saveMyProfile;}const avatarUpload=document.getElementById("profileAvatarFile");if(avatarUpload)avatarUpload.addEventListener("change",function(){window.uploadProfileAvatar(this);});}
