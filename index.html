@@ -337,7 +337,9 @@ async function dashboard(){
   Ebook sales have no platform sales commission.
   No real money is being processed.
 </div>
-cards(mine,"mine");
+    </div>
+  `;
+  cards(mine,"mine");
 
   const profileForm=document.getElementById("profileForm");
 if(profileForm){profileForm.onsubmit=saveMyProfile;}const avatarUpload=document.getElementById("profileAvatarFile");if(avatarUpload)avatarUpload.addEventListener("change",function(){window.uploadProfileAvatar(this);});}
