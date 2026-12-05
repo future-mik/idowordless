@@ -138,7 +138,7 @@ html[data-theme="dark"] .profile,html[data-theme="dark"] .empty,html[data-theme=
 <script type="module">
 import{initializeApp}from"https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
 import{getAuth,createUserWithEmailAndPassword,signInWithEmailAndPassword,signOut,onAuthStateChanged,updateProfile}from"https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
-import{getFirestore,collection,collectionGroup,addDoc,getDocs,getDoc,query,orderBy,limit,doc,setDoc,updateDoc,deleteDoc,serverTimestamp,where,writeBatch}from"https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+import{getFirestore,collection,addDoc,getDocs,getDoc,query,orderBy,limit,doc,setDoc,updateDoc,deleteDoc,serverTimestamp,where,writeBatch}from"https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 const firebaseConfig={apiKey:"AIzaSyBJCNQqdmyl6vVR8NDegFZh__W6cgQUg08",authDomain:"idowordless.firebaseapp.com",projectId:"idowordless",storageBucket:"idowordless.firebasestorage.app",messagingSenderId:"592854672654",appId:"1:592854672654:web:6fb244534cd6a81c2e235f",measurementId:"G-6DPVDL99K0"};const API_BASE="https://idowordless-api.iankamaupm.workers.dev";
 let auth=null,db=null,user=null,items=[],mode="login",ready=false,profileId=null,editingListingId=null;const app=document.getElementById("app");
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#039;"}[c]));
